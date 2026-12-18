@@ -5,5 +5,9 @@ __pycache__/
 *.egg-info/
 build/
 dist/
+*.onnx
+*.onnx.data
+*.gguf
+*.safetensors
 results/exports/
 results/_smoke/
