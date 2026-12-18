@@ -1,0 +1,448 @@
+{
+  "hardware": {
+    "gpu_name": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+    "memory_total_mib": 16384.0,
+    "driver_version": "610.60",
+    "compute_capability": "8.6",
+    "power_limit_watts": null
+  },
+  "torch_version": "2.14.1+cu126",
+  "onnxruntime_version": "1.22.0",
+  "onnxruntime_providers": [
+    "TensorrtExecutionProvider",
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "fp8_probe": {
+    "supported": false,
+    "detail": "unsupported on sm_86 (requires >= sm_89 / DGX Spark sm_121a): torch._scaled_mm is only supported on CUDA devices with compute capability >= 9.0 or 8.9, or ROCm MI300+"
+  },
+  "models": {
+    "vit_s16": {
+      "variant": "vit_s16",
+      "num_params": 21596544,
+      "config": {
+        "variant": "vit_s16",
+        "image_size": [
+          256,
+          512
+        ],
+        "patch_size": 16,
+        "in_channels": 3,
+        "hidden_size": 384,
+        "num_hidden_layers": 12,
+        "num_attention_heads": 6,
+        "mlp_ratio": 4.0,
+        "num_register_tokens": 4,
+        "rope_theta": 100.0,
+        "layer_norm_eps": 1e-05,
+        "q_bias": true,
+        "k_bias": false,
+        "v_bias": true,
+        "proj_bias": true,
+        "mlp_bias": true,
+        "layerscale_init": 1e-05
+      },
+      "artifacts": {
+        "safetensors_bytes": 86669176,
+        "onnx_opset": 17,
+        "onnx_nodes": 1323,
+        "onnx_forbidden_ops": [],
+        "onnx_bytes": 86601888,
+        "gguf_f16_bytes": 43600416,
+        "gguf_q8_0_bytes": 23693856
+      },
+      "runtimes": {
+        "pytorch_fp32": {
+          "status": "ok",
+          "max_abs_err": 0.0,
+          "mean_abs_err": 0.0,
+          "cosine_sim": 1.0,
+          "iters": 80,
+          "median_ms": 19.678,
+          "p95_ms": 24.618,
+          "panoramas_per_sec": 50.82,
+          "mean_gpu_watts": 59.18,
+          "joules_per_panorama": 1.1646
+        },
+        "pytorch_bf16": {
+          "status": "ok",
+          "max_abs_err": 0.030072,
+          "mean_abs_err": 0.002541,
+          "cosine_sim": 0.999995,
+          "iters": 80,
+          "median_ms": 20.191,
+          "p95_ms": 25.661,
+          "panoramas_per_sec": 49.53,
+          "mean_gpu_watts": 44.17,
+          "joules_per_panorama": 0.8919
+        },
+        "pytorch_fp16": {
+          "status": "ok",
+          "max_abs_err": 0.003573,
+          "mean_abs_err": 0.000319,
+          "cosine_sim": 1.0,
+          "iters": 80,
+          "median_ms": 19.875,
+          "p95_ms": 24.611,
+          "panoramas_per_sec": 50.31,
+          "mean_gpu_watts": 36.33,
+          "joules_per_panorama": 0.7221
+        },
+        "pytorch_int8": {
+          "status": "ok",
+          "max_abs_err": 0.003573,
+          "mean_abs_err": 0.000319,
+          "cosine_sim": 1.0,
+          "iters": 80,
+          "median_ms": 58.19,
+          "p95_ms": 66.646,
+          "panoramas_per_sec": 17.19,
+          "mean_gpu_watts": 32.4,
+          "joules_per_panorama": 1.8852
+        },
+        "gguf_q8_0": {
+          "status": "ok",
+          "gguf_bytes": 23693856,
+          "max_abs_err": 0.000993,
+          "mean_abs_err": 0.000165,
+          "cosine_sim": 1.0,
+          "iters": 80,
+          "median_ms": 19.666,
+          "p95_ms": 24.346,
+          "panoramas_per_sec": 50.85,
+          "mean_gpu_watts": 60.0,
+          "joules_per_panorama": 1.18
+        },
+        "pytorch_fp8": {
+          "status": "unsupported",
+          "reason": "unsupported on sm_86 (requires >= sm_89 / DGX Spark sm_121a): torch._scaled_mm is only supported on CUDA devices with compute capability >= 9.0 or 8.9, or ROCm MI300+"
+        },
+        "onnxruntime": {
+          "status": "ok",
+          "provider": "CUDAExecutionProvider",
+          "requested_provider": "CUDAExecutionProvider",
+          "max_abs_err": 1e-06,
+          "mean_abs_err": 0.0,
+          "cosine_sim": 1.0,
+          "iters": 108,
+          "median_ms": 13.084,
+          "p95_ms": 16.545,
+          "panoramas_per_sec": 76.43,
+          "mean_gpu_watts": 81.91,
+          "joules_per_panorama": 1.0717
+        }
+      }
+    },
+    "vit_b16": {
+      "variant": "vit_b16",
+      "num_params": 85660416,
+      "config": {
+        "variant": "vit_b16",
+        "image_size": [
+          256,
+          512
+        ],
+        "patch_size": 16,
+        "in_channels": 3,
+        "hidden_size": 768,
+        "num_hidden_layers": 12,
+        "num_attention_heads": 12,
+        "mlp_ratio": 4.0,
+        "num_register_tokens": 4,
+        "rope_theta": 100.0,
+        "layer_norm_eps": 1e-05,
+        "q_bias": true,
+        "k_bias": false,
+        "v_bias": true,
+        "proj_bias": true,
+        "mlp_bias": true,
+        "layerscale_init": 1e-05
+      },
+      "artifacts": {
+        "safetensors_bytes": 342924992,
+        "onnx_opset": 17,
+        "onnx_nodes": 1323,
+        "onnx_forbidden_ops": [],
+        "onnx_bytes": 342604035,
+        "gguf_f16_bytes": 171859488,
+        "gguf_q8_0_bytes": 92233248
+      },
+      "runtimes": {
+        "pytorch_fp32": {
+          "status": "ok",
+          "max_abs_err": 0.0,
+          "mean_abs_err": 0.0,
+          "cosine_sim": 1.0,
+          "iters": 80,
+          "median_ms": 19.145,
+          "p95_ms": 24.062,
+          "panoramas_per_sec": 52.23,
+          "mean_gpu_watts": 98.81,
+          "joules_per_panorama": 1.8918
+        },
+        "pytorch_bf16": {
+          "status": "ok",
+          "max_abs_err": 0.026942,
+          "mean_abs_err": 0.00254,
+          "cosine_sim": 0.999995,
+          "iters": 80,
+          "median_ms": 19.643,
+          "p95_ms": 24.285,
+          "panoramas_per_sec": 50.91,
+          "mean_gpu_watts": 110.94,
+          "joules_per_panorama": 2.1791
+        },
+        "pytorch_fp16": {
+          "status": "ok",
+          "max_abs_err": 0.002946,
+          "mean_abs_err": 0.000319,
+          "cosine_sim": 1.0,
+          "iters": 80,
+          "median_ms": 19.443,
+          "p95_ms": 25.119,
+          "panoramas_per_sec": 51.43,
+          "mean_gpu_watts": 100.2,
+          "joules_per_panorama": 1.9481
+        },
+        "pytorch_int8": {
+          "status": "ok",
+          "max_abs_err": 0.002946,
+          "mean_abs_err": 0.000319,
+          "cosine_sim": 1.0,
+          "iters": 80,
+          "median_ms": 58.92,
+          "p95_ms": 65.632,
+          "panoramas_per_sec": 16.97,
+          "mean_gpu_watts": 43.68,
+          "joules_per_panorama": 2.5734
+        },
+        "gguf_q8_0": {
+          "status": "ok",
+          "gguf_bytes": 92233248,
+          "max_abs_err": 0.001402,
+          "mean_abs_err": 0.000166,
+          "cosine_sim": 1.0,
+          "iters": 80,
+          "median_ms": 19.553,
+          "p95_ms": 26.305,
+          "panoramas_per_sec": 51.14,
+          "mean_gpu_watts": 88.34,
+          "joules_per_panorama": 1.7274
+        },
+        "pytorch_fp8": {
+          "status": "unsupported",
+          "reason": "unsupported on sm_86 (requires >= sm_89 / DGX Spark sm_121a): torch._scaled_mm is only supported on CUDA devices with compute capability >= 9.0 or 8.9, or ROCm MI300+"
+        },
+        "onnxruntime": {
+          "status": "ok",
+          "provider": "CUDAExecutionProvider",
+          "requested_provider": "CUDAExecutionProvider",
+          "max_abs_err": 1e-06,
+          "mean_abs_err": 0.0,
+          "cosine_sim": 1.0,
+          "iters": 89,
+          "median_ms": 16.399,
+          "p95_ms": 17.339,
+          "panoramas_per_sec": 60.98,
+          "mean_gpu_watts": 120.24,
+          "joules_per_panorama": 1.9718
+        }
+      }
+    },
+    "vit_l16": {
+      "variant": "vit_l16",
+      "num_params": 303129600,
+      "config": {
+        "variant": "vit_l16",
+        "image_size": [
+          256,
+          512
+        ],
+        "patch_size": 16,
+        "in_channels": 3,
+        "hidden_size": 1024,
+        "num_hidden_layers": 24,
+        "num_attention_heads": 16,
+        "mlp_ratio": 4.0,
+        "num_register_tokens": 4,
+        "rope_theta": 100.0,
+        "layer_norm_eps": 1e-05,
+        "q_bias": true,
+        "k_bias": false,
+        "v_bias": true,
+        "proj_bias": true,
+        "mlp_bias": true,
+        "layerscale_init": 1e-05
+      },
+      "artifacts": {
+        "safetensors_bytes": 1212822616,
+        "onnx_opset": 17,
+        "onnx_nodes": 2643,
+        "onnx_forbidden_ops": [],
+        "onnx_bytes": 1211832913,
+        "gguf_f16_bytes": 607242144,
+        "gguf_q8_0_bytes": 324126624
+      },
+      "runtimes": {
+        "pytorch_fp32": {
+          "status": "ok",
+          "max_abs_err": 0.0,
+          "mean_abs_err": 0.0,
+          "cosine_sim": 1.0,
+          "iters": 80,
+          "median_ms": 50.938,
+          "p95_ms": 52.083,
+          "panoramas_per_sec": 19.63,
+          "mean_gpu_watts": 137.65,
+          "joules_per_panorama": 7.0118
+        },
+        "pytorch_bf16": {
+          "status": "ok",
+          "max_abs_err": 0.02706,
+          "mean_abs_err": 0.002542,
+          "cosine_sim": 0.999994,
+          "iters": 80,
+          "median_ms": 38.782,
+          "p95_ms": 45.783,
+          "panoramas_per_sec": 25.79,
+          "mean_gpu_watts": 134.44,
+          "joules_per_panorama": 5.2136
+        },
+        "pytorch_fp16": {
+          "status": "ok",
+          "max_abs_err": 0.004281,
+          "mean_abs_err": 0.000323,
+          "cosine_sim": 1.0,
+          "iters": 80,
+          "median_ms": 39.635,
+          "p95_ms": 46.808,
+          "panoramas_per_sec": 25.23,
+          "mean_gpu_watts": 134.06,
+          "joules_per_panorama": 5.3135
+        },
+        "pytorch_int8": {
+          "status": "ok",
+          "max_abs_err": 0.004281,
+          "mean_abs_err": 0.000323,
+          "cosine_sim": 1.0,
+          "iters": 80,
+          "median_ms": 117.718,
+          "p95_ms": 127.082,
+          "panoramas_per_sec": 8.49,
+          "mean_gpu_watts": 66.54,
+          "joules_per_panorama": 7.8328
+        },
+        "gguf_q8_0": {
+          "status": "ok",
+          "gguf_bytes": 324126624,
+          "max_abs_err": 0.001288,
+          "mean_abs_err": 0.000165,
+          "cosine_sim": 1.0,
+          "iters": 80,
+          "median_ms": 50.366,
+          "p95_ms": 58.972,
+          "panoramas_per_sec": 19.85,
+          "mean_gpu_watts": 142.84,
+          "joules_per_panorama": 7.1941
+        },
+        "pytorch_fp8": {
+          "status": "unsupported",
+          "reason": "unsupported on sm_86 (requires >= sm_89 / DGX Spark sm_121a): torch._scaled_mm is only supported on CUDA devices with compute capability >= 9.0 or 8.9, or ROCm MI300+"
+        },
+        "onnxruntime": {
+          "status": "ok",
+          "provider": "CUDAExecutionProvider",
+          "requested_provider": "CUDAExecutionProvider",
+          "max_abs_err": 2e-06,
+          "mean_abs_err": 0.0,
+          "cosine_sim": 1.0,
+          "iters": 80,
+          "median_ms": 43.233,
+          "p95_ms": 45.178,
+          "panoramas_per_sec": 23.13,
+          "mean_gpu_watts": 136.33,
+          "joules_per_panorama": 5.894
+        }
+      }
+    }
+  },
+  "adaptation_benchmark": {
+    "hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "memory_total_mib": 16384.0,
+      "driver_version": "610.60",
+      "compute_capability": "8.6",
+      "power_limit_watts": null
+    },
+    "device": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+    "variant": "vit_s16",
+    "student_resolution": [
+      256,
+      512
+    ],
+    "teacher_resolution": [
+      384,
+      768
+    ],
+    "steps": 40,
+    "batch_size": 4,
+    "total_panoramas": 160,
+    "elapsed_seconds": 5.6761,
+    "steps_per_sec": 7.047,
+    "panoramas_per_sec": 28.188,
+    "peak_vram_mib": 1412.19,
+    "mean_gpu_watts": 92.33,
+    "max_gpu_watts": 113.22,
+    "joules_per_step": 13.102,
+    "step_0_l1_loss": 1.22282,
+    "step_final_l1_loss": 0.58366,
+    "drift_step_0_weighted": 0.10377,
+    "drift_step_final_weighted": 0.043348,
+    "drift_step_0_uniform": 0.096593,
+    "drift_step_final_uniform": 0.039721,
+    "drift_relative_reduction_pct": 58.23,
+    "step_losses": [
+      1.22282,
+      1.20057,
+      1.1793,
+      1.11366,
+      1.07835,
+      1.01429,
+      0.97881,
+      0.93739,
+      0.97051,
+      0.91633,
+      0.66872,
+      0.81227,
+      0.74029,
+      0.8308,
+      0.81281,
+      0.69536,
+      0.82614,
+      0.78501,
+      0.71261,
+      0.65233,
+      0.67048,
+      0.64795,
+      0.67774,
+      0.76831,
+      0.78393,
+      0.66405,
+      0.82972,
+      0.84799,
+      0.84317,
+      0.66173,
+      0.69933,
+      0.67086,
+      0.55748,
+      0.76714,
+      0.65416,
+      0.72734,
+      0.62369,
+      0.7657,
+      0.72514,
+      0.58366
+    ]
+  }
+}
